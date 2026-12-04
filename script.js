@@ -23,8 +23,8 @@ const productData = {
         {
             id: "vimal_5",
             name: "5 વાળી વિમલ પેકેટ",
-            price: "₹123",
-            numericPrice: 123
+            price: "₹125",
+            numericPrice: 125
         },
 
         {
