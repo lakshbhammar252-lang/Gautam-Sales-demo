@@ -2963,7 +2963,11 @@ document.addEventListener(
 
 function openSettings() {
 
-    closeSettings();
+   const oldOverlay = document.getElementById("gsSettingsOverlay");
+
+if (oldOverlay) {
+    oldOverlay.remove();
+}
 
     const overlay = document.createElement("div");
 
@@ -3336,59 +3340,77 @@ function openSettingsHistory() {
         "Order History",
         content
     );
+}
 
+async function clearSettingsHistory() {
+
+    const answer = await gsWarning(
+        "History ડિલીટ કરવી છે?",
+        "તમારા બધા જૂના બિલ કાયમ માટે ડિલીટ થઈ જશે.",
+        "હા, ડિલીટ કરો",
+        "delete"
+    );
+
+    if (!answer) return;
+
+    orderHistory = [];
+
+    localStorage.removeItem(
+        "gautamSalesOrderHistory"
+    );
+
+    backToSettings();
+
+    openSettingsHistory();
 
 }
-function shareGSApp() {
 
-    if (document.getElementById("gsSharePopup")) return;
 
-    const popup = document.createElement("div");
+function openSettingsAbout() {
 
-    popup.id = "gsSharePopup";
-    popup.className = "gs-share-overlay";
+    openSettingsInner(
+        "Gautam Sales",
+        `
+        <div class="gs-business-about">
 
-    popup.innerHTML = `
+            <div class="gs-business-banner" style="background:linear-gradient(135deg,#170526,#35104f,#591580);border:2px solid #d4af37;border-radius:22px;padding:20px 10px;text-align:center;">
+                <div class="gs-gold-crown" style="color:#f5c542;font-size:40px;line-height:1;margin-bottom:8px;">♛</div>
+                <h2 style="font-family:Georgia,serif;font-size:40px;font-style:italic;font-weight:900;color:#f5c542;margin:0;">Gautam</h2>
+                <span style="color:#ffffff;font-size:22px;font-weight:800;letter-spacing:7px;">SALES</span>
+                <div class="gs-gold-line" style="height:1px;width:85%;margin:15px auto;background:linear-gradient(90deg,transparent,#f5c542,transparent);"></div>
+                <div class="gs-gstin-box" style="border:1px solid #f5c542;border-radius:25px;padding:10px 5px;color:#f5c542;background:#210b35;font-size:13px;font-weight:700;overflow-wrap:anywhere;">GSTIN : 24CBCPB1846C1ZE</div>
+            </div>
 
-        <div class="gs-share-box">
+            <div class="gs-business-details">
 
-            <div class="gs-share-icon">📤</div>
+                <div class="gs-business-row">
+                    <small>👤 Owner</small>
+                    <strong>Mr. Lakhabhai Bhammar</strong>
+                </div>
 
-            <h2>Share Gautam Sales</h2>
+                <div class="gs-business-row">
+                    <small>📞 Mobile Number</small>
+                    <strong>9429231204</strong>
+                </div>
 
-            <p>તમારા મિત્રો અને પરિવાર સાથે એપ શેર કરો</p>
+                <div class="gs-business-row">
+                    <small>📍 Address</small>
+                   <p>
+    Gautam Sales, Near Shukan Oil Mill,
+    Opposite Naman Mall, Talaja, Bhavnagar.
+</p>
+                </div>
 
-            <input type="text"
-                id="gsShareName"
-                placeholder="વ્યક્તિનું નામ">
+            </div>
 
-            <input type="tel"
-                id="gsShareMobile"
-                maxlength="10"
-                inputmode="numeric"
-                placeholder="મોબાઇલ નંબર">
-
-            <button type="button"
-                class="gs-share-send"
-                onclick="sendGSApp()">
-
-                WhatsApp પર મોકલો
-
-            </button>
-
-            <button type="button"
-                class="gs-share-cancel"
-                onclick="closeGSShare()">
-
-                રદ કરો
-
-            </button>
+            <div class="gs-business-managed">
+                <small>APP CREATED BY</small>
+                <h3>Laksh Bhammar</h3>
+            </div>
 
         </div>
-
-    `;
-
-    document.body.appendChild(popup);
+        `
+    );
 
 }
 
@@ -3444,4 +3466,46 @@ function sendGSApp() {
 
     closeGSShare();
 
+}
+/* ===== GAUTAM SALES SHARE APK ===== */
+
+async function shareGSApp() {
+
+    const apkURL = "https://lakshbhammar252-lang.github.io/Gautam-Sales-demo/GautamSales.apk";
+
+    const message =
+        "Gautam Sales App\n\n" +
+        "અમારી એપ ડાઉનલોડ કરવા નીચેની લિંક પર ક્લિક કરો.\n\n" +
+        apkURL;
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share({
+                title: "Gautam Sales",
+                text: message
+            });
+
+        } else {
+
+            window.open(
+                "https://wa.me/?text=" +
+                encodeURIComponent(message),
+                "_blank"
+            );
+
+        }
+
+    } catch (error) {
+
+        if (error.name !== "AbortError") {
+            window.open(
+                "https://wa.me/?text=" +
+                encodeURIComponent(message),
+                "_blank"
+            );
+        }
+
+    }
 }
