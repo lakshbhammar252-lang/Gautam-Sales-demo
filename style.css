@@ -5497,3 +5497,219 @@ header *,
     font-size: 16px;
     cursor: pointer;
 }
+/* ===== GAUTAM SALES ABOUT DESIGN ===== */
+
+.gs-about {
+    width: 100%;
+    padding: 12px;
+    color: #35104f;
+    text-align: center;
+}
+
+.gs-about-banner {
+    background: linear-gradient(
+        135deg,
+        #18052b,
+        #35104f,
+        #591580
+    );
+    padding: 28px 12px;
+    border-radius: 22px;
+    border: 1px solid #d4af37;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.gs-about-logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #ffe58a,
+        #d4af37
+    );
+    color: #35104f;
+    font-size: 32px;
+    font-weight: 900;
+    font-style: italic;
+    border: 3px solid #fff0b3;
+}
+
+.gs-about-banner h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.gs-about-banner span {
+    color: #f5c542;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.gs-about-card {
+    margin-top: 18px;
+    padding: 20px 15px;
+    background: #ffffff;
+    border: 1px solid #e8dcef;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(53, 16, 79, 0.08);
+}
+
+.gs-about-card h3 {
+    color: #35104f;
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.gs-about-card p {
+    font-size: 15px;
+    color: #66566f;
+    line-height: 1.8;
+}
+
+.gs-about-location {
+    margin-top: 18px;
+    padding: 14px 5px 0;
+    border-top: 1px solid #e8dcef;
+    font-size: 15px;
+    font-weight: 700;
+    color: #35104f;
+}
+
+.gs-about-thanks {
+    margin-top: 18px;
+    padding: 20px 12px;
+    background: #f0e6f7;
+    border-radius: 18px;
+    color: #35104f;
+}
+
+.gs-about-thanks div {
+    font-size: 30px;
+    color: #591580;
+    margin-bottom: 8px;
+}
+
+.gs-about-thanks p {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+/* ===== GAUTAM SALES ABOUT PAGE ===== */
+
+.gs-business-about {
+    width: 100%;
+    padding: 5px;
+    color: #35104f;
+}
+
+/* ===== GAUTAM SALES BANNER ===== */
+
+.gs-business-banner {
+    background: linear-gradient(
+        135deg,
+        #18052b,
+        #35104f,
+        #591580
+    );
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    padding: 25px 12px;
+    text-align: center;
+}
+
+.gs-business-banner h2 {
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    color: #f5c542;
+    margin: 0;
+}
+
+.gs-business-banner span {
+    display: block;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+/* ===== BUSINESS DETAILS ===== */
+
+.gs-business-details {
+    margin-top: 18px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #e5d8ee;
+    border-radius: 16px;
+}
+
+.gs-business-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #e5d8ee;
+}
+
+.gs-business-row:last-child {
+    border-bottom: none;
+}
+
+.gs-business-row small {
+    display: block;
+    color: #826c91;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.gs-business-row strong {
+    display: block;
+    color: #35104f;
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* ===== ADDRESS ===== */
+
+.gs-business-row p {
+    color: #35104f;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== APP CREATED BY ===== */
+
+.gs-business-managed {
+    margin-top: 18px;
+    margin-bottom: 15px;
+    padding: 18px 10px;
+    background: #f0e6f7;
+    border: 1px solid #e0cdeb;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.gs-business-managed small {
+    color: #826c91;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.gs-business-managed h3 {
+    color: #35104f;
+    font-size: 21px;
+    font-weight: 900;
+    margin-top: 8px;
+}
