@@ -3422,9 +3422,9 @@ function sendGSApp() {
 
     }
 
-    const appLink = "YOUR_WEBSITE_LINK";
+    const appLink = "https://lakshbhammar252-lang.github.io/Gautam-Sales-demo/";
 
-    if (appLink === "YOUR_WEBSITE_LINK") {
+    if (appLink === "") {
         alert("પહેલા વેબસાઇટની લિંક ઉમેરો");
         return;
     }
