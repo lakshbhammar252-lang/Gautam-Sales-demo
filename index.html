@@ -72,17 +72,122 @@
         }
     </style>
 
-<style>
-.app-header .settings-top-btn { position:absolute !important; left:10px !important; right:auto !important; top:50%; transform:translateY(-50%); width:50px; height:50px; border:0; border-radius:15px; background:linear-gradient(135deg,#240638,#541580); color:white; font-size:24px; cursor:pointer; z-index:20; pointer-events:auto; }
-@media(max-width:700px){.app-header{justify-content:center !important; padding-left:60px !important; padding-right:60px !important; box-sizing:border-box;} .app-header .header-logo{width:clamp(28px,8vw,48px) !important;height:clamp(28px,8vw,48px) !important;margin-right:5px !important;} .app-header h1{font-size:clamp(13px,3.8vw,23px) !important;white-space:nowrap;letter-spacing:0 !important;} .app-header .settings-top-btn{width:40px !important;height:40px !important;left:8px !important;right:auto !important;}}
-.gs-settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;display:flex;justify-content:flex-start;}
-.gs-settings-panel{width:85%;max-width:320px;height:100%;box-sizing:border-box;overflow-y:auto;background:white;padding:20px;box-shadow:5px 0 25px rgba(0,0,0,.25);}
-.gs-settings-heading{display:flex;align-items:center;justify-content:space-between;color:#35104f;margin-bottom:25px;}
-.gs-settings-close{background:#35104f;color:white;border:0;border-radius:10px;width:35px;height:35px;font-size:24px;cursor:pointer;}
-.gs-settings-profile{background:linear-gradient(135deg,#28103d,#541580);color:white;padding:20px;border-radius:16px;margin-bottom:20px;line-height:1.8;overflow-wrap:anywhere;}
-.gs-settings-item{display:block;width:100%;padding:16px;margin-bottom:12px;border:0;border-radius:12px;background:#f3edf8;color:#35104f;font-size:17px;font-weight:bold;text-align:left;cursor:pointer;}
-.gs-settings-logout{background:#fff0f0;color:#d32f2f;}
-</style>
+    <style>
+        .app-header .settings-top-btn {
+            position: absolute !important;
+            left: 10px !important;
+            right: auto !important;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border: 0;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #240638, #541580);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 20;
+            pointer-events: auto;
+        }
+
+        @media(max-width:700px) {
+            .app-header {
+                justify-content: center !important;
+                padding-left: 60px !important;
+                padding-right: 60px !important;
+                box-sizing: border-box;
+            }
+
+            .app-header .header-logo {
+                width: clamp(28px, 8vw, 48px) !important;
+                height: clamp(28px, 8vw, 48px) !important;
+                margin-right: 5px !important;
+            }
+
+            .app-header h1 {
+                font-size: clamp(13px, 3.8vw, 23px) !important;
+                white-space: nowrap;
+                letter-spacing: 0 !important;
+            }
+
+            .app-header .settings-top-btn {
+                width: 40px !important;
+                height: 40px !important;
+                left: 8px !important;
+                right: auto !important;
+            }
+        }
+
+        .gs-settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 99998;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .gs-settings-panel {
+            width: 85%;
+            max-width: 320px;
+            height: 100%;
+            box-sizing: border-box;
+            overflow-y: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, .25);
+        }
+
+        .gs-settings-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #35104f;
+            margin-bottom: 25px;
+        }
+
+        .gs-settings-close {
+            background: #35104f;
+            color: white;
+            border: 0;
+            border-radius: 10px;
+            width: 35px;
+            height: 35px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .gs-settings-profile {
+            background: linear-gradient(135deg, #28103d, #541580);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .gs-settings-item {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 0;
+            border-radius: 12px;
+            background: #f3edf8;
+            color: #35104f;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .gs-settings-logout {
+            background: #fff0f0;
+            color: #d32f2f;
+        }
+    </style>
 </head>
 
 
@@ -156,7 +261,7 @@
 
 
             <button class="back-btn" onclick="showUsernamePage()">
-                ← Back
+                ← પાછા
             </button>
 
 
@@ -177,6 +282,7 @@
 
         <header class="app-header">
 
+
             <div class="header-logo">
                 <img src="./gs-logo.png" alt="Gautam Sales">
             </div>
@@ -188,18 +294,10 @@
 
 
 
-            <button class="settings-top-btn" type="button" onclick="openSettings()" title="Settings" aria-label="Settings">⚙️</button>
 
 
-            <button class="cart-top-btn" type="button" onclick="openCart()">
 
-                🛒
 
-                <span id="cartCount" class="cart-count">
-                    0
-                </span>
-
-            </button>
 
         </header>
 
@@ -207,60 +305,107 @@
 
 
 
-        <div class="search-area">
-
-            <div class="search-box">
-
-                <span>
-                    🔍
-                </span>
 
 
-                <input type="text" id="searchInput" placeholder="પ્રોડક્ટ / કેટેગરી શોધો..." oninput="searchCategory()">
+
+
+
+
+        <section id="gsHomePage" class="main-area">
+            <div class="gs-welcome-ornament"><svg class="gs-laurel" viewBox="0 0 40 80" aria-hidden="true"
+                    fill="currentColor">
+                    <path d="M33 75 Q3 48 20 8" fill="none" stroke="currentColor" stroke-width="2" />
+                    <ellipse cx="19" cy="12" rx="4" ry="9" transform="rotate(35 19 12)" />
+                    <ellipse cx="10" cy="23" rx="4" ry="9" transform="rotate(-35 10 23)" />
+                    <ellipse cx="23" cy="27" rx="4" ry="9" transform="rotate(55 23 27)" />
+                    <ellipse cx="7" cy="39" rx="4" ry="9" transform="rotate(-35 7 39)" />
+                    <ellipse cx="20" cy="43" rx="4" ry="9" transform="rotate(55 20 43)" />
+                    <ellipse cx="12" cy="55" rx="4" ry="9" transform="rotate(-45 12 55)" />
+                    <ellipse cx="27" cy="57" rx="4" ry="9" transform="rotate(60 27 57)" />
+                    <ellipse cx="23" cy="69" rx="4" ry="9" transform="rotate(-55 23 69)" />
+                </svg>
+                <p class="welcome-text">
+                    Gautam Sales માં<br>આપનું હાર્દિક સ્વાગત છે
+                </p><svg class="gs-laurel" viewBox="0 0 40 80" aria-hidden="true" fill="currentColor">
+                    <path d="M33 75 Q3 48 20 8" fill="none" stroke="currentColor" stroke-width="2" />
+                    <ellipse cx="19" cy="12" rx="4" ry="9" transform="rotate(35 19 12)" />
+                    <ellipse cx="10" cy="23" rx="4" ry="9" transform="rotate(-35 10 23)" />
+                    <ellipse cx="23" cy="27" rx="4" ry="9" transform="rotate(55 23 27)" />
+                    <ellipse cx="7" cy="39" rx="4" ry="9" transform="rotate(-35 7 39)" />
+                    <ellipse cx="20" cy="43" rx="4" ry="9" transform="rotate(55 20 43)" />
+                    <ellipse cx="12" cy="55" rx="4" ry="9" transform="rotate(-45 12 55)" />
+                    <ellipse cx="27" cy="57" rx="4" ry="9" transform="rotate(60 27 57)" />
+                    <ellipse cx="23" cy="69" rx="4" ry="9" transform="rotate(-55 23 69)" />
+                </svg>
+            </div>
+            <div class="gs-home-banner gs-premium-banner">
+                <div class="gs-banner-copy">
+                    <small>❧ હોલસેલ અને રિટેલ ❧</small>
+                    <h2>Gautam <em>Sales</em></h2>
+                    <p>તમારા વેપારનો વિશ્વસનીય સાથી.</p>
+                    <p>વિવિધ વસ્તુઓનો સંપૂર્ણ સંગ્રહ <b>એક જ જગ્યાએ.</b></p>
+                </div>
+                <img class="gs-banner-logo" src="./gs-logo.png" alt="Gautam Sales">
+                <svg class="gs-banner-wave" viewBox="0 0 600 45" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="gsBannerGold"><stop stop-color="#a86b12"/><stop offset=".25" stop-color="#ffe68a"/><stop offset=".55" stop-color="#d89920"/><stop offset=".8" stop-color="#fff0a0"/><stop offset="1" stop-color="#a86b12"/></linearGradient></defs>
+                    <path d="M0 4 C130 85 190 -8 300 25 S470 -12 600 18 L600 22 C470 -3 410 58 300 31 S130 94 0 15 Z" fill="url(#gsBannerGold)"/>
+                </svg>
+            </div>
+            <div class="gs-home-actions">
+                <button onclick="gsGoCategories('estimate')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 6h10M7 10h3m4 0h3M7 14h3m4 0h3M7 18h3m4 0h3"/></svg></i><b>એસ્ટિમેટ</b><small>બિલ બનાવો</small></button>
+                <button onclick="showOrderHistory()"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="5" rx="2"/><path d="m7 11 2 2 3-3m1 2h4m-10 5 2 2 3-3m1 2h4"/></svg></i><b>મારા ઓર્ડર</b><small>પહેલાના ઓર્ડર જુઓ</small></button>
+
+
+            </div>
+            <div class="gs-home-features"><h2>અમારી વિશેષતાઓ</h2><div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 2 4 .5 1 4 2 3.5-2 3.5-1 4-4 .5-3 2-3-2-4-.5-1-4L2 12l2-3.5 1-4L9 4Z" fill="currentColor"/><circle cx="12" cy="12" r="6" fill="#fff1ae"/><path d="m9 12 2 2 4-5" stroke="#50105f"/></svg><b>ઉત્તમ<br>ક્વોલિટી</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 13 2h8v8L11 20Z" fill="currentColor"/><circle cx="17" cy="6" r="1.5" fill="#50105f"/><path d="m9 12 3-3m-1 6 3-3" stroke="#50105f"/></svg><b>વાજબી<br>ભાવ</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h13v13H2zM15 8h4l3 4v5h-7"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/><path d="M4 8h7M4 12h5"/></svg><b>ઝડપી<br>સેવા</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 4-6 5 3 3-1 8 5-4 7-3 2-7-5-3 1Z"/><path d="m7 8 4 3 3-2 5 5m-9 0 5 4m-8-2 4 4M2 10l3 2m14-7 3 6"/></svg><b>વિશ્વસનીય<br>સપોર્ટ</b></span></div></div>
+            <style>
+/* Premium feature icons */
+#gsHomePage .gs-home-features{background:linear-gradient(135deg,#20032e,#35063f);border:1px solid #b98729;border-bottom:3px solid #f5c542;border-radius:16px;padding:10px 8px;}
+#gsHomePage .gs-home-features h2{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffd438;font-size:clamp(15px,4vw,21px);margin:0 0 9px;white-space:nowrap;}
+#gsHomePage .gs-home-features h2::before,#gsHomePage .gs-home-features h2::after{content:"";height:2px;background:#ffd438;flex:1;max-width:42px;border-radius:2px;}
+#gsHomePage .gs-home-features>div{gap:5px;}
+#gsHomePage .gs-home-features span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#60156f,#3b084a);border:1px solid #ffffff0d;border-radius:12px;padding:7px 2px;color:#ffd438;min-width:0;}
+#gsHomePage .gs-home-features svg{width:clamp(25px,7vw,38px);height:clamp(25px,7vw,38px);display:block;flex-shrink:0;}
+#gsHomePage .gs-home-features b{color:#fff;font-size:clamp(10px,3vw,15px);line-height:1.35;margin-top:4px;}
+#gsHomePage .gs-home-features>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+            </style>
+            <div class="gs-home-notice">
+                <h3>📣 મહત્વપૂર્ણ માહિતી</h3>
+                <p>ભાવ કે વસ્તુની જાણકારી મેળવવા માટે નીચે આપેલા મોબાઇલ નંબર પર સંપર્ક કરો.</p>
+                <a class="gs-contact-phone" href="tel:+919328171804">☎ મોબાઇલ નંબર : <strong>9328171804</strong></a>
+            </div>
+
+        </section>
+        <section id="categoryPage" class="main-area" style="display:none;">
+
+
+
+
+
+            <div class="search-area">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+
+                    <input type="text" id="searchInput" placeholder="પ્રોડક્ટ / કેટેગરી શોધો..."
+                        oninput="searchCategory()">
+
+                </div>
 
             </div>
 
-        </div>
 
 
 
 
-
-        <section id="categoryPage" class="main-area">
-
-
-            <h2 class="welcome-title">
-                Gautam Sales
-            </h2>
-
-
-            <p class="welcome-text">
-                Gautam Sales માં આપનું હાર્દિક સ્વાગત છે
-            </p>
-
-
-
-
-
-            <div class="mode-selector">
-
-                <button id="priceModeBtn" class="mode-card active" type="button" onclick="setMode('price')">
-                    <span class="mode-icon">💰</span>
-                    <span class="mode-title">ભાવ</span>
-                    <span class="mode-subtitle">ફક્ત ભાવ જોવા</span>
-                </button>
-
-                <button id="estimateModeBtn" class="mode-card" type="button" onclick="setMode('estimate')">
-                    <span class="mode-icon">🧾</span>
-                    <span class="mode-title">એસ્ટિમેટ</span>
-                    <span class="mode-subtitle">વસ્તુ પસંદ કરી બિલ બનાવવો</span>
-                </button>
-
+            <div class="gs-category-title-row"><button type="button" id="gsHeaderBack" aria-label="પાછા જાઓ" hidden
+                    onclick="gsHeaderGoBack()">←</button>
+                <h2 class="gs-category-heading">કેટેગરી</h2>
             </div>
-
-
-
-
             <div id="categoryGrid" class="category-grid">
 
 
@@ -385,7 +530,7 @@
             <div class="product-header">
 
                 <button class="back-product-btn" onclick="backToCategories()">
-                    ← Back
+                    ← પાછા
                 </button>
 
 
@@ -396,6 +541,8 @@
             </div>
 
 
+            <div class="gs-product-search"><input type="search" id="gsProductSearch" placeholder="આ કેટેગરીમાં શોધો..."
+                    oninput="gsFilterProducts()"></div>
             <div id="productGrid" class="product-grid"></div>
 
 
@@ -409,7 +556,13 @@
             </button>
 
         </section>
-
+        <nav class="gs-bottom-nav" aria-label="મુખ્ય મેનુ">
+            <button type="button" id="gsHomeNav" onclick="gsGoHome()"><span>⌂</span>હોમ</button>
+            <button type="button" id="gsCategoryNav" onclick="gsGoCategories()"><span>▦</span>કેટેગરી</button>
+            <button type="button" onclick="openCart()"><span class="gs-nav-cart-icon">🛒<span id="cartCount"
+                        class="cart-count">0</span></span>કાર્ટ</button>
+            <button type="button" onclick="openSettings()"><span>⚙</span>સેટિંગ્સ</button>
+        </nav>
     </div>
 
 
@@ -426,11 +579,11 @@
                 <div>
 
                     <h2>
-                        🛒 તમારો Cart
+                        મારો કાર્ટ
                     </h2>
 
                     <p>
-                        તમારો Order
+                        તમારો ઓર્ડર
                     </p>
 
                 </div>
@@ -496,6 +649,7 @@
 
 
 
+            <div class="gs-cart-quantity">કુલ વસ્તુ: <strong id="gsCartQuantity">0</strong></div>
             <div class="cart-total">
 
                 <span>
@@ -543,7 +697,7 @@
                 appearance:none;
                 -webkit-appearance:none;
             ">
-                🟢 Gautam Sales પર Bill મોકલો
+                ગૌતમ સેલ્સ પર બિલ મોકલો
             </button>
 
         </div>
