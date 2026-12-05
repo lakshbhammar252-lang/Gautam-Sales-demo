@@ -23,8 +23,8 @@ const productData = {
         {
             id: "vimal_5",
             name: "5 વાળી વિમલ પેકેટ",
-            price: "₹125",
-            numericPrice: 125
+            price: "₹123",
+            numericPrice: 123
         },
 
         {
@@ -1072,6 +1072,7 @@ function continueToWebsite() {
 
 
     saveLogin();
+    gsGoHome();
 
 
     document
@@ -1180,6 +1181,7 @@ function openInsideCategory(
             page:
                 "product",
 
+            mode: currentMode,
             category:
                 categoryName
         },
@@ -1229,39 +1231,26 @@ function openInsideCategory(
 
 function backToCategories() {
 
-    history.back();
+    if (history.state?.page === "product") history.back(); else gsGoCategories();
 
 }
 
 
 
 
-window.addEventListener(
-    "popstate",
-    function () {
-
-        document
-            .getElementById("productPage")
-            .style.display =
-            "none";
-
-
-        document
-            .getElementById("categoryPage")
-            .style.display =
-            "block";
-
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    }
-);
-
-
-
+window.addEventListener("popstate", function (event) {
+    const settings = document.getElementById('gsSettingsOverlay');
+    if (settings) { closeSettings(); }
+    const page = event.state?.page;
+    if (page === 'category' || page === 'product') setMode(event.state?.mode || 'price');
+    if (page === 'product' && event.state.category) {
+        gsShowPage('product');
+        activeCategoryName = event.state.category;
+        document.getElementById('productCategoryTitle').textContent = activeCategoryName;
+        renderProducts(activeCategoryName);
+    } else if (page === 'category') { gsShowPage('category'); }
+    else { gsShowPage('home'); }
+});
 
 function renderProducts(
     categoryName
@@ -1754,7 +1743,8 @@ function renderCart() {
 
     const items =
         getCartItems();
-
+    const gsTotalQty = document.getElementById("gsCartQuantity");
+    if (gsTotalQty) gsTotalQty.textContent = items.reduce((sum, item) => sum + item.quantity, 0);
 
     container.innerHTML =
         "";
@@ -2754,11 +2744,11 @@ async function logout() {
         "logout"
     );
 
-if (!answer) {
-    return;
-}
+    if (!answer) {
+        return;
+    }
 
-closeSettings();
+    closeSettings();
 
 
 
@@ -2962,12 +2952,15 @@ document.addEventListener(
 /* ===== GAUTAM SALES SETTINGS ===== */
 
 function openSettings() {
+    if (history.state?.page !== "settings") {
+        history.pushState({ page: "settings" }, "", "#settings");
+    }
 
-   const oldOverlay = document.getElementById("gsSettingsOverlay");
+    const oldOverlay = document.getElementById("gsSettingsOverlay");
 
-if (oldOverlay) {
-    oldOverlay.remove();
-}
+    if (oldOverlay) {
+        oldOverlay.remove();
+    }
 
     const overlay = document.createElement("div");
 
@@ -2980,7 +2973,7 @@ if (oldOverlay) {
 
             <div class="gs-settings-heading">
 
-                <h2>⚙️ Settings</h2>
+                <h2>⚙ સેટિંગ્સ</h2>
 
                 <button type="button"
                     class="gs-settings-close"
@@ -2992,7 +2985,16 @@ if (oldOverlay) {
 
             <div class="gs-settings-profile">
 
-                <h3>👤 મારી પ્રોફાઇલ</h3>
+                <div class="gs-profile-heading">
+    <h3>Gautam Sales</h3><small>ગ્રાહક એકાઉન્ટ</small>
+
+    <button type="button"
+        class="gs-profile-edit"
+        onclick="openEditProfile()"
+        aria-label="Edit Profile">
+        ✏️
+    </button>
+</div>
 
                 <p id="gsSettingsName"></p>
 
@@ -3004,7 +3006,7 @@ if (oldOverlay) {
                 class="gs-settings-item"
                 onclick="openSettingsHistory();">
 
-                🧾 History / જૂના બિલ
+                ▤ ઓર્ડર હિસ્ટ્રી
 
             </button>
 
@@ -3012,7 +3014,7 @@ if (oldOverlay) {
                 class="gs-settings-item"
                 onclick="openSettingsAbout();">
 
-                ℹ️ Gautam Sales વિશે
+                ⓘ Gautam Sales વિશે
 
             </button>
 
@@ -3020,14 +3022,14 @@ if (oldOverlay) {
     class="gs-settings-item"
     onclick="shareGSApp();">
 
-    📤 Share App / એપ શેર કરો
+    ↗ એપ શેર કરો
 
 </button>         
 <button type="button"
     class="gs-settings-item gs-settings-logout"
     onclick="logout();">
 
-    🚪 Logout
+    લોગઆઉટ
 
 </button>
 
@@ -3082,7 +3084,7 @@ function closeSettings() {
 
 function gsWarning(title, message, buttonText, type) {
 
-    return new Promise(function(resolve) {
+    return new Promise(function (resolve) {
 
         const overlay = document.createElement("div");
 
@@ -3119,7 +3121,7 @@ function gsWarning(title, message, buttonText, type) {
                     margin:0 auto 18px;
                     border-radius:50%;
                     background:${type === "delete"
-                        ? "#ffe5e5" : "#fff1dc"};
+                ? "#ffe5e5" : "#fff1dc"};
                     display:flex;
                     align-items:center;
                     justify-content:center;
@@ -3174,7 +3176,7 @@ function gsWarning(title, message, buttonText, type) {
                             border:none;
                             border-radius:12px;
                             background:${type === "delete"
-                                ? "#dc2626" : "#541580"};
+                ? "#dc2626" : "#541580"};
                             color:#ffffff;
                             font-size:15px;
                             font-weight:bold;
@@ -3198,20 +3200,20 @@ function gsWarning(title, message, buttonText, type) {
         }
 
         overlay.querySelector(".gs-warning-cancel")
-            .onclick = function() {
+            .onclick = function () {
 
                 finish(false);
 
             };
 
         overlay.querySelector(".gs-warning-confirm")
-            .onclick = function() {
+            .onclick = function () {
 
                 finish(true);
 
             };
 
-        overlay.addEventListener("click", function(event) {
+        overlay.addEventListener("click", function (event) {
 
             if (event.target === overlay) {
 
@@ -3509,3 +3511,128 @@ async function shareGSApp() {
 
     }
 }
+/* ===== EDIT PROFILE ===== */
+
+function openEditProfile() {
+
+    openSettingsInner(
+        "Edit Profile",
+        `
+        <div class="gs-edit-profile">
+
+            <div class="gs-edit-avatar">👤</div>
+
+            <label>તમારું નામ</label>
+
+            <input type="text"
+                id="gsEditName"
+                placeholder="તમારું નામ લખો">
+
+            <label>મોબાઇલ નંબર</label>
+
+            <input type="tel"
+                id="gsEditMobile"
+                maxlength="10"
+                placeholder="મોબાઇલ નંબર લખો">
+
+            <button type="button"
+                onclick="saveEditedProfile()">
+                ✓ Save Profile
+            </button>
+
+        </div>
+        `
+    );
+
+    document.getElementById("gsEditName").value =
+        customerName;
+
+    document.getElementById("gsEditMobile").value =
+        customerMobile;
+}
+
+
+function saveEditedProfile() {
+
+    const name = document.getElementById(
+        "gsEditName"
+    ).value.trim();
+
+    const mobile = document.getElementById(
+        "gsEditMobile"
+    ).value.trim();
+
+    if (!name) {
+        alert("તમારું નામ લખો.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("સાચો 10 અંકનો મોબાઇલ નંબર લખો.");
+        return;
+    }
+
+    customerName = name;
+    customerMobile = mobile;
+
+    saveLogin();
+
+    openSettings();
+}
+// UI only: category navigation and product search.
+function gsHeaderGoBack() {
+    if (document.getElementById("productPage").style.display !== "none") backToCategories();
+    else gsGoHome();
+}
+function gsShowPage(page) {
+    document.getElementById("gsHeaderBack").hidden = page === "home";
+    for (const [name, id] of Object.entries({ home: 'gsHomePage', category: 'categoryPage', product: 'productPage' })) {
+        document.getElementById(id).style.display = name === page ? 'block' : 'none';
+    }
+    const visiblePage = document.getElementById({ home: 'gsHomePage', category: 'categoryPage', product: 'productPage' }[page]);
+    if (visiblePage) {
+        visiblePage.classList.remove('gs-page-enter');
+        void visiblePage.offsetWidth;
+        visiblePage.classList.add('gs-page-enter');
+    }
+    document.getElementById('gsHomeNav').classList.toggle('gs-active', page === 'home');
+    document.getElementById('gsCategoryNav').classList.toggle('gs-active', page !== 'home');
+    window.scrollTo(0, 0);
+}
+function gsNavigate(page) {
+    if (history.state?.page !== page) history.pushState({ page, mode: currentMode }, '', '#' + page);
+    gsShowPage(page);
+}
+function gsGoHome() { gsNavigate('home'); }
+function gsGoCategories(mode = "price") {
+    setMode(mode);
+    document.getElementById('searchInput').value = '';
+    searchCategory();
+    gsNavigate('category');
+}
+function gsHomeSearch(value) {
+    gsGoCategories();
+    const input = document.getElementById('searchInput');
+    input.value = value; searchCategory(); input.focus();
+}
+function gsQuick(name) { gsGoCategories(); openInsideCategory(name); }
+document.addEventListener('DOMContentLoaded', function () { history.replaceState({ page: 'home' }, '', location.pathname + location.search); gsShowPage('home'); });
+function gsFilterProducts() {
+    const q = document.getElementById('gsProductSearch').value.trim().toLowerCase();
+    document.querySelectorAll('#productGrid .product-card').forEach(card => {
+        card.hidden = !card.textContent.toLowerCase().includes(q);
+    });
+}
+const gsOriginalRenderProducts = renderProducts;
+renderProducts = function (category) {
+    gsOriginalRenderProducts(category);
+    document.querySelectorAll("#productPage .qty-note, #productPage .view-cart-btn").forEach(el => { el.style.setProperty("display", currentMode === "estimate" ? "" : "none", currentMode === "estimate" ? "" : "important"); });
+    gsFilterProducts();
+};
+const gsOriginalOpenCategory = openInsideCategory;
+openInsideCategory = function (category) {
+    document.getElementById('gsProductSearch').value = '';
+    document.getElementById('gsHomePage').style.display = 'none';
+    gsOriginalOpenCategory(category);
+    gsShowPage('product');
+};
